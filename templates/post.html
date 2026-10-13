@@ -129,6 +129,56 @@
     </div>
   </article>
 
+  <!-- 上一篇 / 下一篇导航：服务端按发布时间取相邻文章；单侧为空时只渲染有的一侧，两侧为空整块不渲染 -->
+  <th:block th:if="${theme.config.post?.enable_post_nav} ?: true"
+            th:with="nav=${postFinder.cursor(post.metadata.name)}">
+    <nav class="moe-card moe-post-nav" th:if="${nav?.previous != null or nav?.next != null}">
+      <a class="moe-post-nav-item is-prev" th:if="${nav?.previous}" th:href="${nav.previous.status.permalink}">
+        <span class="moe-post-nav-dir">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          上一篇
+        </span>
+        <span class="moe-post-nav-title" th:text="${nav.previous.spec.title}">上一篇标题</span>
+        <span class="moe-post-nav-date" th:if="${nav.previous.spec.publishTime != null}"
+              th:text="${#temporals.format(nav.previous.spec.publishTime, 'yyyy-MM-dd', 'Asia/Shanghai')}">2026-01-01</span>
+      </a>
+      <a class="moe-post-nav-item is-next" th:if="${nav?.next}" th:href="${nav.next.status.permalink}">
+        <span class="moe-post-nav-dir">
+          下一篇
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="moe-post-nav-title" th:text="${nav.next.spec.title}">下一篇标题</span>
+        <span class="moe-post-nav-date" th:if="${nav.next.spec.publishTime != null}"
+              th:text="${#temporals.format(nav.next.spec.publishTime, 'yyyy-MM-dd', 'Asia/Shanghai')}">2026-01-01</span>
+      </a>
+    </nav>
+  </th:block>
+
+  <!-- 相关文章推荐：同分类优先，文章没有分类时回退同标签；比设置数量多取一篇用于排除当前文章 -->
+  <section class="moe-card moe-related"
+           th:if="${theme.config.post?.enable_related_posts} ?: true"
+           th:with="relCount=${theme.config.post?.related_posts_count} ?: 4,
+                    relSize=${relCount < 1 ? 1 : relCount + 1},
+                    relCat=${(post.categories != null and !post.categories.isEmpty()) ? post.categories[0].metadata.name : null},
+                    relTag=${(post.tags != null and !post.tags.isEmpty()) ? post.tags[0].metadata.name : null},
+                    relPool=${relCat != null ? postFinder.listByCategory(1, relSize, relCat).items : (relTag != null ? postFinder.listByTag(1, relSize, relTag).items : null)}">
+    <h4 class="moe-card-title"><span class="moe-title-ico"><th:block th:replace="~{modules/icons :: icon('sparkle')}"></th:block></span>相关文章</h4>
+    <ul class="moe-related-list" th:if="${relPool != null and relPool.size() > 1}">
+      <li th:each="p : ${relPool}" th:if="${p.metadata.name != post.metadata.name}">
+        <a th:href="${p.status.permalink}">
+          <img class="moe-related-cover" th:if="${!#strings.isEmpty(p.spec.cover)}"
+               th:src="${p.spec.cover}" th:alt="${p.spec.title}" loading="lazy"/>
+          <span class="moe-related-noimg" th:unless="${!#strings.isEmpty(p.spec.cover)}" aria-hidden="true">
+            <th:block th:replace="~{modules/icons :: icon('image')}"></th:block>
+          </span>
+          <span class="moe-related-title" th:text="${p.spec.title}">相关文章标题</span>
+          <span class="moe-related-date" th:if="${p.spec.publishTime != null}"
+                th:text="${#temporals.format(p.spec.publishTime, 'yyyy-MM-dd', 'Asia/Shanghai')}">2026-01-01</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
   <!-- 评论 -->
   <section class="moe-card moe-comments" id="comments"
            th:with="csys=${theme.config.comment?.comment_system} ?: 'moesora'"

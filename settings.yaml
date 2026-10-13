@@ -241,6 +241,27 @@ spec:
           options:
             - { label: "开启", value: true }
             - { label: "关闭", value: false }
+        - $formkit: select
+          name: enable_post_nav
+          label: 上一篇 / 下一篇导航
+          value: true
+          help: 文章底部显示上一篇 / 下一篇导航卡片（按发布时间排序；任一侧没有文章时自动只显示有的一侧）
+          options:
+            - { label: "开启", value: true }
+            - { label: "关闭", value: false }
+        - $formkit: select
+          name: enable_related_posts
+          label: 相关文章推荐
+          value: true
+          help: 文章底部推荐同分类的文章；文章没有分类时，回退为推荐同标签的文章
+          options:
+            - { label: "开启", value: true }
+            - { label: "关闭", value: false }
+        - $formkit: number
+          name: related_posts_count
+          label: 相关文章数量
+          value: 4
+          help: "相关文章推荐展示的篇数（不含当前文章），建议 2 ~ 8 篇"
         - $formkit: text
           name: default_thumbnail
           label: 默认文章封面图

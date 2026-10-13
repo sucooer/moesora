@@ -1663,3 +1663,28 @@ html.moe-drawer-open .moe-drawer{visibility:visible;transform:translate3d(0,0,0)
 .moe-friend-list[style*="--moe-links-limit:8"] .moe-friend-item:nth-child(n+9),
 .moe-friend-list[style*="--moe-links-limit:9"] .moe-friend-item:nth-child(n+10),
 .moe-friend-list[style*="--moe-links-limit:10"] .moe-friend-item:nth-child(n+11){display:none}
+
+/* ===== 文章页：上一篇 / 下一篇导航 ===== */
+.moe-post-nav{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+.moe-post-nav-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:12px 14px;border-radius:12px;background:var(--moe-bg-2);transition:transform .2s ease,background .2s ease}
+.moe-post-nav-item:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--moe-theme) 14%,var(--moe-bg-2));text-decoration:none}
+.moe-post-nav-item.is-next{text-align:right;align-items:flex-end}
+.moe-post-nav-item:only-child{grid-column:1 / -1}
+.moe-post-nav-dir{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--moe-muted);transition:color .2s ease}
+.moe-post-nav-item:hover .moe-post-nav-dir{color:var(--moe-theme)}
+.moe-post-nav-title{font-size:15px;font-weight:700;color:var(--moe-text);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.moe-post-nav-date{font-size:12px;color:var(--moe-muted)}
+@media (max-width:680px){.moe-post-nav{grid-template-columns:1fr}.moe-post-nav-item.is-next{text-align:left;align-items:flex-start}}
+
+/* ===== 文章页：相关文章推荐 ===== */
+.moe-related{margin-top:18px}
+.moe-related-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.moe-related-list a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;transition:background .18s ease}
+.moe-related-list a:hover{background:var(--moe-bg-2);text-decoration:none}
+.moe-related-cover{flex:none;width:54px;height:40px;border-radius:8px;object-fit:cover;background:var(--moe-bg-2)}
+.moe-related-noimg{flex:none;display:flex;align-items:center;justify-content:center;width:54px;height:40px;border-radius:8px;background:var(--moe-bg-2);color:var(--moe-muted)}
+.moe-related-noimg svg{width:18px;height:18px}
+.moe-related-title{flex:1;min-width:0;font-size:14px;color:var(--moe-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .18s ease}
+.moe-related-list a:hover .moe-related-title{color:var(--moe-theme)}
+.moe-related-date{flex:none;font-size:12px;color:var(--moe-muted)}
+@media (max-width:560px){.moe-related-date{display:none}}
