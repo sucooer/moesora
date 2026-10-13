@@ -146,6 +146,21 @@ spec:
             - label: 互换（头像在右）
               value: true
 
+        - $formkit: select
+          name: enable_masonry
+          label: 文章瀑布流布局
+          value: false
+          help: 开启后，首页 / 分类页 / 标签页的文章列表变为多列瀑布流：卡片竖向排列，封面按原始比例高低错落；关闭则保持单列横排卡片
+          options:
+            - { label: "开启", value: true }
+            - { label: "关闭", value: false }
+
+        - $formkit: number
+          name: masonry_columns
+          label: 瀑布流列数
+          value: 3
+          help: "桌面端最多显示的列数（2 ~ 4）；屏幕或正文区域变窄时会自动减少列数，手机端固定单列"
+
     - group: loading
       label: 加载
       formSchema:

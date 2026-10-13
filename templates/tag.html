@@ -9,7 +9,10 @@
       <span th:text="${tag.spec.displayName}">标签</span>
     </h1>
   </div>
-  <div class="moe-post-list">
+  <div class="moe-post-list"
+       th:with="_masonry=${theme.config.basic?.enable_masonry ?: false},_mcols=${theme.config.basic?.masonry_columns ?: 3}"
+       th:classappend="${_masonry ? ' is-masonry' : ''}"
+       th:style="${_masonry ? '--moe-masonry-cols:' + _mcols : ''}">
     <th:block th:each="post : ${posts.items}">
       <th:block th:replace="~{modules/post-card :: card(${post})}"></th:block>
     </th:block>

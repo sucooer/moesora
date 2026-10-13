@@ -1688,3 +1688,35 @@ html.moe-drawer-open .moe-drawer{visibility:visible;transform:translate3d(0,0,0)
 .moe-related-list a:hover .moe-related-title{color:var(--moe-theme)}
 .moe-related-date{flex:none;font-size:12px;color:var(--moe-muted)}
 @media (max-width:560px){.moe-related-date{display:none}}
+
+/* ===== 文章瀑布流布局（首页 / 分类 / 标签列表；后台开关 + 列数设置） ===== */
+/* 多列：column-count 设上限、column-width 设最小列宽（刻意取 230，保证默认三列布局下正文列约 784px 时能排满 3 列），窄屏/正文变窄时浏览器自动减列 */
+.moe-post-list.is-masonry{
+  display:block;
+  column-count:var(--moe-masonry-cols,3);
+  column-width:230px;
+  column-gap:18px;
+}
+/* 卡片改竖排、整卡不可被拆到相邻列 */
+.moe-post-list.is-masonry .moe-post{
+  display:block;flex:none;
+  margin:0 0 18px;
+  break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;
+}
+.moe-post-list.is-masonry .moe-post:hover{transform:none}
+/* 封面按图片原始比例撑高，形成高低错落；过高的图用 max-height 截断 */
+.moe-post-list.is-masonry .moe-post-cover{
+  flex:none;width:100%;max-width:none;
+  min-height:0;max-height:none;height:auto;
+}
+.moe-post-list.is-masonry .moe-post-cover img{
+  position:static;inset:auto;
+  width:100%;height:auto;max-height:320px;object-fit:cover;
+}
+.moe-post-list.is-masonry .moe-post-body{padding:16px 18px}
+.moe-post-list.is-masonry .moe-post-title{font-size:17px}
+/* 空状态跨列显示，避免挤在第一列里 */
+.moe-post-list.is-masonry .moe-empty{column-span:all}
+@media (max-width:680px){
+  .moe-post-list.is-masonry{column-count:1}
+}

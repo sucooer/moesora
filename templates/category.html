@@ -7,7 +7,10 @@
     <h1 class="moe-page-title"><span class="moe-page-title-icon"><th:block th:replace="~{modules/icons :: icon('folder')}"></th:block></span><span th:text="${category.spec.displayName}">分类</span></h1>
     <p class="moe-page-sub" th:if="${category.spec.description}" th:text="${category.spec.description}"></p>
   </div>
-  <div class="moe-post-list">
+  <div class="moe-post-list"
+       th:with="_masonry=${theme.config.basic?.enable_masonry ?: false},_mcols=${theme.config.basic?.masonry_columns ?: 3}"
+       th:classappend="${_masonry ? ' is-masonry' : ''}"
+       th:style="${_masonry ? '--moe-masonry-cols:' + _mcols : ''}">
     <th:block th:each="post : ${posts.items}">
       <th:block th:replace="~{modules/post-card :: card(${post})}"></th:block>
     </th:block>

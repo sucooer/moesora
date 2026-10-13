@@ -54,8 +54,11 @@
 
 <th:block th:fragment="content">
   <span id="moe-home-flag" hidden></span>
-  <!-- 文章列表 -->
-  <div class="moe-post-list">
+  <!-- 文章列表（后台可切换单列卡片 / 多列瀑布流） -->
+  <div class="moe-post-list"
+       th:with="_masonry=${theme.config.basic?.enable_masonry ?: false},_mcols=${theme.config.basic?.masonry_columns ?: 3}"
+       th:classappend="${_masonry ? ' is-masonry' : ''}"
+       th:style="${_masonry ? '--moe-masonry-cols:' + _mcols : ''}">
     <th:block th:each="post : ${posts.items}">
       <th:block th:replace="~{modules/post-card :: card(${post})}"></th:block>
     </th:block>
