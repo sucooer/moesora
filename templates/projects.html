@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:halo="https://halo.run"
+      th:replace="~{modules/layout :: layout(content=~{::content}, hero=~{}, isHome=false)}">
+<body>
+<th:block th:fragment="content">
+
+  <!-- 项目展示页专用样式（只在本页加载） -->
+  <link rel="stylesheet" th:href="@{/assets/lib/projects/projects.css(v=${theme.spec.version})}"/>
+
+  <section class="moe-prj-head"
+           th:with="prjTitle=${(theme.config.projects?.projects_title_mode == true ? theme.config.projects?.projects_title : null) ?: (singlePage.spec.title ?: '我的项目')},
+                    prjSub=${(theme.config.projects?.projects_title_mode == true ? theme.config.projects?.projects_subtitle : null) ?: '开源项目与作品集'}">
+    <h1 class="moe-prj-title" th:text="${prjTitle}">我的项目</h1>
+    <p class="moe-prj-sub" th:text="${prjSub}">开源项目与作品集</p>
+
+    <div class="moe-prj-stats" id="moe-prj-stats">
+      <div class="moe-prj-stat"><b id="moe-prj-n-total">0</b><span>个项目</span></div>
+      <div class="moe-prj-stat"><b id="moe-prj-n-mine">0</b><span>我的</span></div>
+      <div class="moe-prj-stat"><b id="moe-prj-n-starred">0</b><span>收藏</span></div>
+      <div class="moe-prj-stat"><b id="moe-prj-n-stars">0</b><span>Stars</span></div>
+      <div class="moe-prj-stat"><b id="moe-prj-n-forks">0</b><span>Forks</span></div>
+    </div>
+  </section>
+
+  <!-- 项目网格：由脚本按分类分组填充 -->
+  <div class="moe-prj-grid" id="moe-prj-grid">
+    <div class="moe-prj-loading" id="moe-prj-loading">
+      <i class="moe-prj-spinner" aria-hidden="true"></i>
+      <p>少女祈祷中……正在获取项目信息</p>
+    </div>
+  </div>
+
+  <!-- 空状态 -->
+  <div class="moe-prj-empty" id="moe-prj-empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="44" height="44" aria-hidden="true">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/>
+    </svg>
+    <h3>还没有项目</h3>
+    <p>请在 后台 → 外观 → 主题 → 设置 → 项目展示 中添加项目</p>
+  </div>
+
+  <!-- 版本列表弹窗 -->
+  <div class="moe-prj-modal" id="moe-prj-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="moe-prj-m-name">
+    <div class="moe-prj-mask" data-moe-prj-close="1"></div>
+    <div class="moe-prj-panel" role="document">
+      <header class="moe-prj-panel-head">
+        <img class="moe-prj-panel-logo" id="moe-prj-m-logo" src="" alt=""/>
+        <div class="moe-prj-panel-meta">
+          <h2 class="moe-prj-panel-name" id="moe-prj-m-name">项目名称</h2>
+          <p class="moe-prj-panel-desc" id="moe-prj-m-desc">项目描述</p>
+        </div>
+        <a class="moe-prj-panel-gh" id="moe-prj-m-link" href="#" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看" aria-label="在 GitHub 查看">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6C5.4.6 0 6 0 12.6c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3 .6-3.8-.7-4-1.4-.1-.4-.7-1.4-1.2-1.7-.4-.2-1-.8 0-.8.9 0 1.6.9 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.7 3 18.7 3.3 18.7 3.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.6C24 6 18.6.6 12 .6z"/></svg>
+        </a>
+        <button class="moe-prj-panel-close" id="moe-prj-m-close" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="moe-prj-panel-body">
+        <div class="moe-prj-loading" id="moe-prj-m-loading">
+          <i class="moe-prj-spinner" aria-hidden="true"></i>
+          <p>正在获取版本信息</p>
+        </div>
+        <div class="moe-prj-empty moe-prj-empty--sm" id="moe-prj-m-empty" hidden>
+          <h3>暂无版本</h3>
+          <p>这个项目还没有发布过 Release</p>
+        </div>
+        <div class="moe-prj-timeline" id="moe-prj-m-timeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <script th:inline="javascript">
+    window.__moeProjects = {
+      repos: /*[[${theme.config.projects?.projects_repos}]]*/ [],
+      custom: /*[[${theme.config.projects?.projects_custom}]]*/ [],
+      token: /*[[${theme.config.projects?.projects_github_token} ?: '']]*/ ''
+    };
+  </script>
+  <script th:src="@{/assets/lib/projects/projects.js(v=${theme.spec.version})}" defer></script>
+
+</th:block>
+</body>
+</html>

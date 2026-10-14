@@ -943,6 +943,13 @@ window.MoesoraInitPage = ->
         window.MoesoraWishes()
       catch e
 
+    # Moesora 项目展示页：lib/projects/projects.js 暴露 window.MoesoraProjects
+    # （幂等扫描 #moe-projects-grid，可被 Pjax 重复调用；非项目页会自己直接返回）
+    if window.MoesoraProjects
+      try
+        window.MoesoraProjects()
+      catch e
+
     loadScript = (src, cb) ->
       if !src
         return

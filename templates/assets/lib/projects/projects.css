@@ -1,0 +1,165 @@
+/* ============================================================
+   Moesora — 项目展示页样式
+   仅由 templates/projects.html 加载，其它页面不产生任何开销。
+   颜色全部使用主题变量，亮/暗色自动适配。
+   ============================================================ */
+
+/* ---------- 页头 ---------- */
+.moe-prj-head{text-align:center;padding:10px 0 2px}
+.moe-prj-title{font-size:34px;font-weight:800;color:var(--moe-theme);margin:0 0 10px;font-style:italic;letter-spacing:2px}
+.moe-prj-sub{color:var(--moe-muted);font-size:15px;margin:0 0 16px}
+
+.moe-prj-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 22px;max-width:760px}
+.moe-prj-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:88px;padding:10px 16px;
+  background:var(--moe-card);border:1px solid var(--moe-border);border-radius:14px;box-shadow:var(--moe-shadow)}
+.moe-prj-stat b{font-size:20px;font-weight:800;color:var(--moe-theme);line-height:1.2;font-variant-numeric:tabular-nums}
+.moe-prj-stat span{font-size:12px;color:var(--moe-muted)}
+
+/* ---------- 分组 ---------- */
+.moe-prj-grid{display:block}
+.moe-prj-group{margin-bottom:26px}
+.moe-prj-group-title{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:16px;font-weight:700;color:var(--moe-text)}
+.moe-prj-group-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--moe-theme);flex:none}
+.moe-prj-group-count{font-size:12px;font-weight:600;color:var(--moe-theme);
+  background:color-mix(in srgb,var(--moe-theme) 16%,transparent);border-radius:999px;padding:1px 9px}
+
+.moe-prj-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+
+/* ---------- 卡片 ---------- */
+.moe-prj-card{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  padding:15px 38px 15px 15px;border-radius:var(--moe-radius);cursor:pointer;font-family:inherit;font-size:inherit;
+  background:var(--moe-card);border:1px solid var(--moe-border);box-shadow:0 4px 14px color-mix(in srgb,var(--moe-theme) 12%,transparent);
+  color:var(--moe-text);text-decoration:none;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  opacity:0;transform:translateY(14px);animation:moe-prj-in .5s ease forwards;animation-delay:calc(var(--moe-prj-i,0) * 45ms)}
+@keyframes moe-prj-in{to{opacity:1;transform:translateY(0)}}
+.moe-prj-card:hover,.moe-prj-card:focus-visible{transform:translateY(-4px);border-color:var(--moe-theme);text-decoration:none;
+  box-shadow:0 14px 32px color-mix(in srgb,var(--moe-theme) 26%,transparent);outline:none}
+.moe-prj-card.is-fallback{border-style:dashed}
+
+.moe-prj-logo{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;overflow:hidden;
+  background:var(--moe-bg-2);color:var(--moe-muted)}
+.moe-prj-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.moe-prj-logo svg{width:22px;height:22px}
+.moe-prj-logo.is-empty svg{opacity:.55}
+
+.moe-prj-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.moe-prj-name{font-size:15px;font-weight:700;color:var(--moe-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:color .2s ease}
+.moe-prj-card:hover .moe-prj-name{color:var(--moe-theme)}
+.moe-prj-desc{font-size:12.5px;line-height:1.6;color:var(--moe-muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.moe-prj-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:5px;font-size:12px;color:var(--moe-muted)}
+.moe-prj-meta svg{width:12px;height:12px}
+.moe-prj-lang,.moe-prj-mi{display:inline-flex;align-items:center;gap:4px}
+.moe-prj-lang i{width:9px;height:9px;border-radius:50%;flex:none;display:block}
+.moe-prj-mi b{font-weight:600;font-variant-numeric:tabular-nums}
+.moe-prj-topics{display:inline-flex;gap:5px;margin-left:auto}
+.moe-prj-topics em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;color:var(--moe-theme);
+  background:color-mix(in srgb,var(--moe-theme) 14%,transparent)}
+
+.moe-prj-badge{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:8px;color:#fff;background:var(--moe-theme);opacity:.9}
+.moe-prj-badge svg{width:12px;height:12px}
+.moe-prj-card[data-owner="starred"] .moe-prj-badge{background:color-mix(in srgb,var(--moe-theme) 60%,#8b7bd8)}
+
+.moe-prj-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--moe-muted);transition:transform .22s ease,color .22s ease}
+.moe-prj-go svg{width:16px;height:16px;display:block}
+.moe-prj-card:hover .moe-prj-go{color:var(--moe-theme);transform:translateY(-50%) translateX(3px)}
+
+/* ---------- 加载 / 空状态 ---------- */
+.moe-prj-loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 16px;color:var(--moe-muted);font-size:13.5px}
+.moe-prj-loading[hidden]{display:none}
+.moe-prj-spinner{width:26px;height:26px;border-radius:50%;flex:none;
+  border:2.5px solid color-mix(in srgb,var(--moe-theme) 24%,transparent);border-top-color:var(--moe-theme);
+  animation:moe-prj-spin .8s linear infinite}
+@keyframes moe-prj-spin{to{transform:rotate(360deg)}}
+
+.moe-prj-empty{display:flex;flex-direction:column;align-items:center;gap:9px;padding:52px 20px;text-align:center;
+  color:var(--moe-muted);background:var(--moe-card);border:1px dashed var(--moe-border);border-radius:var(--moe-radius)}
+.moe-prj-empty[hidden]{display:none}
+.moe-prj-empty svg{color:color-mix(in srgb,var(--moe-theme) 55%,var(--moe-muted))}
+.moe-prj-empty h3{margin:0;font-size:15px;color:var(--moe-text)}
+.moe-prj-empty p{margin:0;font-size:13px;max-width:420px;line-height:1.7}
+.moe-prj-empty--sm{padding:34px 16px;border-style:solid}
+
+/* ---------- 版本弹窗 ---------- */
+.moe-prj-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;transition:opacity .26s ease}
+.moe-prj-modal[hidden]{display:none}
+.moe-prj-modal.is-open{opacity:1}
+.moe-prj-mask{position:absolute;inset:0;background:rgba(20,16,26,.5);backdrop-filter:blur(3px)}
+.moe-prj-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:720px;max-height:min(84vh,760px);
+  background:var(--moe-card);border:1px solid var(--moe-border);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.32);
+  overflow:hidden;transform:translateY(14px) scale(.99);transition:transform .26s ease}
+.moe-prj-modal.is-open .moe-prj-panel{transform:translateY(0) scale(1)}
+
+.moe-prj-panel-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:1px solid var(--moe-border);
+  background:color-mix(in srgb,var(--moe-theme) 7%,var(--moe-card))}
+.moe-prj-panel-logo{flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--moe-bg-2)}
+.moe-prj-panel-meta{flex:1;min-width:0}
+.moe-prj-panel-name{margin:0 0 3px;font-size:16px;font-weight:800;color:var(--moe-text);word-break:break-word}
+.moe-prj-panel-desc{margin:0;font-size:12.5px;line-height:1.6;color:var(--moe-muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.moe-prj-panel-gh,.moe-prj-panel-close{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;
+  border-radius:10px;border:1px solid var(--moe-border);background:var(--moe-bg-2);color:var(--moe-muted);cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;text-decoration:none;padding:0}
+.moe-prj-panel-gh svg{width:15px;height:15px}
+.moe-prj-panel-close svg{width:15px;height:15px}
+.moe-prj-panel-gh:hover,.moe-prj-panel-close:hover{color:var(--moe-theme);border-color:var(--moe-theme);text-decoration:none;filter:none}
+
+.moe-prj-panel-body{padding:16px 18px 20px;overflow-y:auto;overscroll-behavior:contain}
+
+.moe-prj-timeline{display:flex;flex-direction:column}
+.moe-prj-release{display:flex;gap:12px}
+.moe-prj-rel-mark{flex:none;width:12px;display:flex;flex-direction:column;align-items:center;padding-top:5px}
+.moe-prj-rel-mark i{width:10px;height:10px;border-radius:50%;background:var(--moe-border);display:block;flex:none}
+.moe-prj-release.is-latest .moe-prj-rel-mark i{background:var(--moe-theme);box-shadow:0 0 0 4px color-mix(in srgb,var(--moe-theme) 22%,transparent)}
+.moe-prj-rel-mark::after{content:"";flex:1;width:2px;background:var(--moe-border);margin-top:5px;border-radius:1px}
+.moe-prj-release:last-child .moe-prj-rel-mark::after{display:none}
+.moe-prj-rel-body{flex:1;min-width:0;padding-bottom:16px}
+.moe-prj-rel-top{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.moe-prj-tag{font-size:12.5px;font-weight:700;color:var(--moe-theme);background:color-mix(in srgb,var(--moe-theme) 15%,transparent);
+  border-radius:8px;padding:2px 9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.moe-prj-chip{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;color:#fff;background:var(--moe-theme)}
+.moe-prj-chip.is-pre{background:color-mix(in srgb,var(--moe-theme) 45%,#9a8fa6)}
+.moe-prj-rel-date,.moe-prj-rel-ago{font-size:12px;color:var(--moe-muted)}
+.moe-prj-rel-ago{opacity:.8}
+.moe-prj-rel-title{margin:7px 0 0;font-size:14px;font-weight:700;color:var(--moe-text)}
+.moe-prj-rel-md{margin-top:6px;font-size:13px;line-height:1.75;color:var(--moe-text);word-break:break-word}
+.moe-prj-rel-md h2,.moe-prj-rel-md h3,.moe-prj-rel-md h4{margin:10px 0 4px;font-size:13.5px;font-weight:700}
+.moe-prj-rel-md p{margin:0 0 6px}
+.moe-prj-rel-md ul{margin:4px 0 8px;padding-left:20px}
+.moe-prj-rel-md li{margin:2px 0}
+.moe-prj-rel-md a{color:var(--moe-theme)}
+.moe-prj-rel-md code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  background:var(--moe-bg-2);border-radius:5px;padding:1px 5px}
+.moe-prj-code{margin:6px 0;padding:10px 12px;border-radius:10px;background:var(--moe-bg-2);
+  border:1px solid var(--moe-border);overflow-x:auto}
+.moe-prj-code code{background:none;padding:0;font-size:12px;line-height:1.6;white-space:pre}
+.moe-prj-rel-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--moe-theme)}
+.moe-prj-rel-link svg{width:12px;height:12px}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:760px){
+  .moe-prj-title{font-size:28px}
+  .moe-prj-cards{grid-template-columns:1fr;gap:12px}
+  .moe-prj-stats{gap:8px}
+  .moe-prj-stat{min-width:74px;padding:8px 12px}
+  .moe-prj-stat b{font-size:17px}
+  .moe-prj-modal{padding:0;align-items:flex-end}
+  .moe-prj-panel{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;transform:translateY(24px)}
+  .moe-prj-modal.is-open .moe-prj-panel{transform:translateY(0)}
+  .moe-prj-panel-head{padding:14px}
+  .moe-prj-panel-body{padding:14px}
+  .moe-prj-topics{margin-left:0}
+}
+
+/* 关闭动画时不要做入场位移，避免「内容先不可见」 */
+@media (prefers-reduced-motion:reduce){
+  .moe-prj-card{opacity:1;transform:none;animation:none}
+  .moe-prj-card:hover{transform:none}
+  .moe-prj-spinner{animation-duration:2s}
+  .moe-prj-modal,.moe-prj-panel{transition:none}
+}

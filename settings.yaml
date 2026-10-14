@@ -896,6 +896,125 @@ spec:
           label: 留言墙-分类
           help: "英文逗号分隔，如：心愿,树洞,反馈。访客发布时从中选择；第一项为默认分类"
           value: "心愿,树洞,反馈"
+    - group: projects
+      label: 项目展示
+      formSchema:
+        - $formkit: select
+          name: projects_title_mode
+          label: 页面标题
+          value: false
+          help: 关闭时直接使用独立页面自身的标题；开启后使用下面自定义的标题与副标题
+          options:
+            - { label: "关闭（用页面自身标题）", value: false }
+            - { label: "开启（自定义标题）", value: true }
+        - $formkit: text
+          name: projects_title
+          label: 自定义页面标题
+          value: "我的项目"
+          help: 仅在上一项选择「开启」时生效
+        - $formkit: text
+          name: projects_subtitle
+          label: 自定义页面副标题
+          value: "开源项目与作品集"
+          help: 仅在上一项选择「开启」时生效
+        - $formkit: text
+          name: projects_github_token
+          label: GitHub Token（可选）
+          value: ""
+          placeholder: "ghp_xxxxxxxxxxxx"
+          help: "留空即可：未登录访问 GitHub API 对每个访客每小时 60 次，个人站点通常够用。填写后 token 会出现在页面源码里，请只用只读的细粒度 token"
+        - $formkit: repeater
+          name: projects_repos
+          label: GitHub 项目列表
+          help: 填 GitHub 仓库链接，页面会自动拉取仓库信息（名称 / 描述 / 语言 / Star / Fork / 标签）
+          value: []
+          children:
+            - $formkit: text
+              name: url
+              label: 项目链接
+              help: 「展示项目信息」填 GitHub 仓库链接；「直接跳转链接」可填任意 http(s) 地址
+              placeholder: "https://github.com/username/repo"
+            - $formkit: select
+              name: owner_type
+              label: 项目归属
+              value: mine
+              help: 区分自己开发的项目与收藏的他人项目，只影响前台分组标题与角标
+              options:
+                - { label: "我的项目", value: mine }
+                - { label: "收藏项目", value: starred }
+            - $formkit: select
+              name: open_mode
+              label: 打开方式
+              value: display
+              help: 「展示项目信息」点卡片弹出该项目的版本列表；「直接跳转链接」点卡片直接打开链接
+              options:
+                - { label: "展示项目信息", value: display }
+                - { label: "直接跳转链接", value: link }
+            - $formkit: text
+              name: category
+              label: 所属分类
+              placeholder: "我的项目"
+              help: 前台分组标题；留空时按项目归属显示为「我的项目」或「收藏项目」
+        - $formkit: repeater
+          name: projects_custom
+          label: 自定义项目列表
+          help: 手动填写项目信息，不依赖 GitHub API，适合非 GitHub 项目或想自己写描述的项目
+          value: []
+          children:
+            - $formkit: text
+              name: name
+              label: 项目名称
+              placeholder: "我的项目"
+            - $formkit: text
+              name: url
+              label: 项目链接
+              placeholder: "https://example.com"
+            - $formkit: select
+              name: owner_type
+              label: 项目归属
+              value: mine
+              options:
+                - { label: "我的项目", value: mine }
+                - { label: "收藏项目", value: starred }
+            - $formkit: select
+              name: open_mode
+              label: 打开方式
+              value: display
+              options:
+                - { label: "展示项目信息", value: display }
+                - { label: "直接跳转链接", value: link }
+            - $formkit: text
+              name: category
+              label: 所属分类
+              placeholder: "我的项目"
+            - $formkit: textarea
+              name: description
+              label: 项目描述
+              value: ""
+              help: 简短描述项目功能
+            - $formkit: attachment
+              name: logo
+              label: 项目图标
+              help: 不填时：GitHub 项目用仓库头像，自定义项目用默认图标
+            - $formkit: text
+              name: language
+              label: 主要语言
+              placeholder: "JavaScript"
+            - $formkit: number
+              name: stars
+              label: Star 数
+              value: 0
+              help: 仅用于统计与展示，不会自动更新
+            - $formkit: number
+              name: forks
+              label: Fork 数
+              value: 0
+              help: 仅用于统计与展示，不会自动更新
+            - $formkit: text
+              name: topics
+              label: 项目标签
+              placeholder: "vue,typescript,ui"
+              help: 英文逗号分隔，前台每张卡片最多显示 2 个
     - group: seo
       label: SEO 优化
       formSchema:
