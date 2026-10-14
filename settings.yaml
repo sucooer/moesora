@@ -161,6 +161,92 @@ spec:
           value: 3
           help: "桌面端最多显示的列数（2 ~ 4）；屏幕或正文区域变窄时会自动减少列数，手机端固定单列"
 
+        - $formkit: select
+          name: list_animate
+          label: 文章列表动画
+          value: "off"
+          help: "选中一个动画后，首页 / 分类页 / 标签页的文章卡片会随滚动进入视口播放该动画（每张卡片只播一次）。注意：名带「移出」的是卡片飞走的退场效果，播完卡片会隐藏，一般请选「淡入 / 放大进入 / 弹入 / 滑入 / 翻转旋转 / 原位强调」这几类；系统开启了「减弱动态效果」时自动不播放"
+          options:
+            - { label: "关闭（默认）", value: "off" }
+            - { label: "淡入 fadeIn", value: "fadeIn" }
+            - { label: "淡入 fadeInUp", value: "fadeInUp" }
+            - { label: "淡入 fadeInDown", value: "fadeInDown" }
+            - { label: "淡入 fadeInLeft", value: "fadeInLeft" }
+            - { label: "淡入 fadeInRight", value: "fadeInRight" }
+            - { label: "淡入 fadeInUpBig", value: "fadeInUpBig" }
+            - { label: "淡入 fadeInDownBig", value: "fadeInDownBig" }
+            - { label: "淡入 fadeInLeftBig", value: "fadeInLeftBig" }
+            - { label: "淡入 fadeInRightBig", value: "fadeInRightBig" }
+            - { label: "放大进入 zoomIn", value: "zoomIn" }
+            - { label: "放大进入 zoomInUp", value: "zoomInUp" }
+            - { label: "放大进入 zoomInDown", value: "zoomInDown" }
+            - { label: "放大进入 zoomInLeft", value: "zoomInLeft" }
+            - { label: "放大进入 zoomInRight", value: "zoomInRight" }
+            - { label: "弹入 bounceIn", value: "bounceIn" }
+            - { label: "弹入 bounceInUp", value: "bounceInUp" }
+            - { label: "弹入 bounceInDown", value: "bounceInDown" }
+            - { label: "弹入 bounceInLeft", value: "bounceInLeft" }
+            - { label: "弹入 bounceInRight", value: "bounceInRight" }
+            - { label: "滑入 slideInUp", value: "slideInUp" }
+            - { label: "滑入 slideInDown", value: "slideInDown" }
+            - { label: "滑入 slideInLeft", value: "slideInLeft" }
+            - { label: "滑入 slideInRight", value: "slideInRight" }
+            - { label: "翻转旋转 flipInX", value: "flipInX" }
+            - { label: "翻转旋转 flipInY", value: "flipInY" }
+            - { label: "翻转旋转 rotateIn", value: "rotateIn" }
+            - { label: "翻转旋转 rotateInUpLeft", value: "rotateInUpLeft" }
+            - { label: "翻转旋转 rotateInUpRight", value: "rotateInUpRight" }
+            - { label: "翻转旋转 rotateInDownLeft", value: "rotateInDownLeft" }
+            - { label: "翻转旋转 rotateInDownRight", value: "rotateInDownRight" }
+            - { label: "翻转旋转 rollIn", value: "rollIn" }
+            - { label: "翻转旋转 lightSpeedIn", value: "lightSpeedIn" }
+            - { label: "翻转旋转 jackInTheBox", value: "jackInTheBox" }
+            - { label: "原位强调 pulse", value: "pulse" }
+            - { label: "原位强调 bounce", value: "bounce" }
+            - { label: "原位强调 flash", value: "flash" }
+            - { label: "原位强调 rubberBand", value: "rubberBand" }
+            - { label: "原位强调 shake", value: "shake" }
+            - { label: "原位强调 swing", value: "swing" }
+            - { label: "原位强调 tada", value: "tada" }
+            - { label: "原位强调 wobble", value: "wobble" }
+            - { label: "原位强调 jello", value: "jello" }
+            - { label: "原位强调 heartBeat", value: "heartBeat" }
+            - { label: "原位强调 headShake", value: "headShake" }
+            - { label: "移出（会隐藏卡片） fadeOut", value: "fadeOut" }
+            - { label: "移出（会隐藏卡片） fadeOutUp", value: "fadeOutUp" }
+            - { label: "移出（会隐藏卡片） fadeOutDown", value: "fadeOutDown" }
+            - { label: "移出（会隐藏卡片） fadeOutLeft", value: "fadeOutLeft" }
+            - { label: "移出（会隐藏卡片） fadeOutRight", value: "fadeOutRight" }
+            - { label: "移出（会隐藏卡片） fadeOutUpBig", value: "fadeOutUpBig" }
+            - { label: "移出（会隐藏卡片） fadeOutDownBig", value: "fadeOutDownBig" }
+            - { label: "移出（会隐藏卡片） fadeOutLeftBig", value: "fadeOutLeftBig" }
+            - { label: "移出（会隐藏卡片） fadeOutRightBig", value: "fadeOutRightBig" }
+            - { label: "移出（会隐藏卡片） zoomOut", value: "zoomOut" }
+            - { label: "移出（会隐藏卡片） zoomOutUp", value: "zoomOutUp" }
+            - { label: "移出（会隐藏卡片） zoomOutDown", value: "zoomOutDown" }
+            - { label: "移出（会隐藏卡片） zoomOutLeft", value: "zoomOutLeft" }
+            - { label: "移出（会隐藏卡片） zoomOutRight", value: "zoomOutRight" }
+            - { label: "移出（会隐藏卡片） bounceOut", value: "bounceOut" }
+            - { label: "移出（会隐藏卡片） bounceOutUp", value: "bounceOutUp" }
+            - { label: "移出（会隐藏卡片） bounceOutDown", value: "bounceOutDown" }
+            - { label: "移出（会隐藏卡片） bounceOutLeft", value: "bounceOutLeft" }
+            - { label: "移出（会隐藏卡片） bounceOutRight", value: "bounceOutRight" }
+            - { label: "移出（会隐藏卡片） slideOutUp", value: "slideOutUp" }
+            - { label: "移出（会隐藏卡片） slideOutDown", value: "slideOutDown" }
+            - { label: "移出（会隐藏卡片） slideOutLeft", value: "slideOutLeft" }
+            - { label: "移出（会隐藏卡片） slideOutRight", value: "slideOutRight" }
+            - { label: "移出（会隐藏卡片） flip", value: "flip" }
+            - { label: "移出（会隐藏卡片） flipOutX", value: "flipOutX" }
+            - { label: "移出（会隐藏卡片） flipOutY", value: "flipOutY" }
+            - { label: "移出（会隐藏卡片） rotateOut", value: "rotateOut" }
+            - { label: "移出（会隐藏卡片） rotateOutUpLeft", value: "rotateOutUpLeft" }
+            - { label: "移出（会隐藏卡片） rotateOutUpRight", value: "rotateOutUpRight" }
+            - { label: "移出（会隐藏卡片） rotateOutDownLeft", value: "rotateOutDownLeft" }
+            - { label: "移出（会隐藏卡片） rotateOutDownRight", value: "rotateOutDownRight" }
+            - { label: "移出（会隐藏卡片） rollOut", value: "rollOut" }
+            - { label: "移出（会隐藏卡片） lightSpeedOut", value: "lightSpeedOut" }
+            - { label: "移出（会隐藏卡片） hinge", value: "hinge" }
+
     - group: loading
       label: 加载
       formSchema:

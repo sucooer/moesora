@@ -542,6 +542,42 @@ do ->
     window.addEventListener 'load', doRender
   return
 
+# ---- 文章列表动画：卡片滚动进入视口时播放 animate.css 动画（后台选动画名；每张卡片只播一次）----
+do ->
+  # 定义在 MoesoraInitPage 之前；由 MoesoraInitPage 调用，Pjax 切页后自动对新列表重新生效
+  window.MoesoraListAnimate = ->
+    # 切页时先断开上一次的 observer，避免泄漏与重复触发
+    if window.__moeListAnim
+      window.__moeListAnim.disconnect()
+      window.__moeListAnim = null
+    cfg = window.MoesoraConfig or {}
+    name = cfg.listAnimate or 'off'
+    return if !name or name == 'off'
+    return if !window.IntersectionObserver
+    # 系统开启「减弱动态效果」时不播放
+    if window.matchMedia and window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      return
+    cards = document.querySelectorAll '.moe-post-list > .moe-post'
+    return if !cards.length
+    io = new IntersectionObserver ((entries) ->
+      for entry in entries
+        continue unless entry.isIntersecting
+        el = entry.target
+        # 同屏出现的卡片轻微错峰（最多错开 320ms），看起来像波浪依次入场
+        idx = parseInt(el.getAttribute('data-moe-anim-i') or '0', 10)
+        el.style.animationDelay = (idx % 5) * 80 + 'ms'
+        el.classList.add 'animated', name
+        io.unobserve el
+      return
+    ), { threshold: 0.05 }
+    cards.forEach (el, i) ->
+      el.setAttribute 'data-moe-anim-i', i
+      io.observe el
+      return
+    window.__moeListAnim = io
+    return
+  return
+
 window.MoesoraInitPage = ->
   # 首页文章卡片摘要：移除文本绘图代码，避免 Mermaid 源码出现在列表卡片里
   do ->
@@ -998,6 +1034,8 @@ window.MoesoraInitPage = ->
     window.MoesoraLibsInit()
   if typeof window.MoesoraTextDiagramInit == 'function'
     window.MoesoraTextDiagramInit()
+  if typeof window.MoesoraListAnimate == 'function'
+    window.MoesoraListAnimate()
   return
 
 # 首次加载执行一次

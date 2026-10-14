@@ -19,6 +19,11 @@
 
   <!-- 图片灯箱已改为主题自带实现（见 moesora.js / MoesoraLightbox），无需第三方库 -->
 
+  <!-- 文章列表动画（animate.css，MIT；仅在选择动画时加载，关闭时零开销） -->
+  <th:block th:if="${!#strings.isEmpty(theme.config.basic?.list_animate) and theme.config.basic.list_animate != 'off'}">
+    <link rel="stylesheet" th:href="@{/assets/lib/animate/animate.min.css}"/>
+  </th:block>
+
   <!-- Moesora 内置评论脚本（仅在选用内置评论时加载；自带防御，无 #moe-comment 容器时不动作） -->
   <th:block th:if="${(theme.config.comment?.comment_system ?: 'moesora') == 'moesora' or moments != null}">
     <script defer th:src="@{/assets/lib/moe-comment.js(v=${theme.spec.version})}"></script>
