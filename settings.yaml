@@ -268,7 +268,7 @@ spec:
           name: enable_related_posts
           label: 相关文章推荐
           value: true
-          help: 文章底部推荐同分类的文章；文章没有分类时，回退为推荐同标签的文章
+          help: 文章底部推荐同分类的文章；同分类文章不足时，自动回退为推荐同标签的文章
           options:
             - { label: "开启", value: true }
             - { label: "关闭", value: false }

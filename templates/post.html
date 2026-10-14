@@ -154,14 +154,16 @@
     </nav>
   </th:block>
 
-  <!-- 相关文章推荐：同分类优先，文章没有分类时回退同标签；比设置数量多取一篇用于排除当前文章。
-       注意：条件必须放在外层 th:block 上——只有 pool 里确实有别的文章时整块才渲染，否则会留下一个空的「相关文章」卡片 -->
+  <!-- 相关文章推荐：优先同分类（含子分类），同分类文章不够时回退同标签；比设置数量多取一篇用于排除当前文章。
+       注意：① 条件必须放在外层 th:block 上——只有 pool 里确实有别的文章时整块才渲染，否则会留下一个空的「相关文章」卡片
+             ② 标签那一查放在三元表达式的 else 分支里，SpEL 惰性求值，分类够用时不会多查一次 -->
   <th:block th:if="${theme.config.post?.enable_related_posts} ?: true"
             th:with="relCount=${theme.config.post?.related_posts_count} ?: 4,
                      relSize=${relCount < 1 ? 1 : relCount + 1},
                      relCat=${(post.categories != null and !post.categories.isEmpty()) ? post.categories[0].metadata.name : null},
                      relTag=${(post.tags != null and !post.tags.isEmpty()) ? post.tags[0].metadata.name : null},
-                     relPool=${relCat != null ? postFinder.listByCategory(1, relSize, relCat).items : (relTag != null ? postFinder.listByTag(1, relSize, relTag).items : null)}">
+                     relCatPool=${relCat != null ? postFinder.listByCategory(1, relSize, relCat).items : null},
+                     relPool=${(relCatPool != null and relCatPool.size() > 1) ? relCatPool : (relTag != null ? postFinder.listByTag(1, relSize, relTag).items : null)}">
     <section class="moe-card moe-related" th:if="${relPool != null and relPool.size() > 1}">
       <h4 class="moe-card-title"><span class="moe-title-ico"><th:block th:replace="~{modules/icons :: icon('sparkle')}"></th:block></span>相关文章</h4>
       <ul class="moe-related-list">
