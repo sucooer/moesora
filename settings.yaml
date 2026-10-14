@@ -165,7 +165,7 @@ spec:
           name: list_animate
           label: 文章列表动画
           value: "off"
-          help: "选中一个动画后，首页 / 分类页 / 标签页的文章卡片会随滚动进入视口播放该动画（每张卡片只播一次）。注意：名带「移出」的是卡片飞走的退场效果，播完卡片会隐藏，一般请选「淡入 / 放大进入 / 弹入 / 滑入 / 翻转旋转 / 原位强调」这几类；系统开启了「减弱动态效果」时自动不播放"
+          help: "选中一个动画后，首页 / 分类页 / 标签页的文章卡片会随滚动进入视口播放该动画（每张卡片只播一次）。可选动画都是入场效果（淡入 / 放大进入 / 弹入 / 滑入 / 翻转旋转 / 原位强调）；系统开启了「减弱动态效果」时自动不播放"
           options:
             - { label: "关闭（默认）", value: "off" }
             - { label: "淡入 fadeIn", value: "fadeIn" }
@@ -212,40 +212,6 @@ spec:
             - { label: "原位强调 jello", value: "jello" }
             - { label: "原位强调 heartBeat", value: "heartBeat" }
             - { label: "原位强调 headShake", value: "headShake" }
-            - { label: "移出（会隐藏卡片） fadeOut", value: "fadeOut" }
-            - { label: "移出（会隐藏卡片） fadeOutUp", value: "fadeOutUp" }
-            - { label: "移出（会隐藏卡片） fadeOutDown", value: "fadeOutDown" }
-            - { label: "移出（会隐藏卡片） fadeOutLeft", value: "fadeOutLeft" }
-            - { label: "移出（会隐藏卡片） fadeOutRight", value: "fadeOutRight" }
-            - { label: "移出（会隐藏卡片） fadeOutUpBig", value: "fadeOutUpBig" }
-            - { label: "移出（会隐藏卡片） fadeOutDownBig", value: "fadeOutDownBig" }
-            - { label: "移出（会隐藏卡片） fadeOutLeftBig", value: "fadeOutLeftBig" }
-            - { label: "移出（会隐藏卡片） fadeOutRightBig", value: "fadeOutRightBig" }
-            - { label: "移出（会隐藏卡片） zoomOut", value: "zoomOut" }
-            - { label: "移出（会隐藏卡片） zoomOutUp", value: "zoomOutUp" }
-            - { label: "移出（会隐藏卡片） zoomOutDown", value: "zoomOutDown" }
-            - { label: "移出（会隐藏卡片） zoomOutLeft", value: "zoomOutLeft" }
-            - { label: "移出（会隐藏卡片） zoomOutRight", value: "zoomOutRight" }
-            - { label: "移出（会隐藏卡片） bounceOut", value: "bounceOut" }
-            - { label: "移出（会隐藏卡片） bounceOutUp", value: "bounceOutUp" }
-            - { label: "移出（会隐藏卡片） bounceOutDown", value: "bounceOutDown" }
-            - { label: "移出（会隐藏卡片） bounceOutLeft", value: "bounceOutLeft" }
-            - { label: "移出（会隐藏卡片） bounceOutRight", value: "bounceOutRight" }
-            - { label: "移出（会隐藏卡片） slideOutUp", value: "slideOutUp" }
-            - { label: "移出（会隐藏卡片） slideOutDown", value: "slideOutDown" }
-            - { label: "移出（会隐藏卡片） slideOutLeft", value: "slideOutLeft" }
-            - { label: "移出（会隐藏卡片） slideOutRight", value: "slideOutRight" }
-            - { label: "移出（会隐藏卡片） flip", value: "flip" }
-            - { label: "移出（会隐藏卡片） flipOutX", value: "flipOutX" }
-            - { label: "移出（会隐藏卡片） flipOutY", value: "flipOutY" }
-            - { label: "移出（会隐藏卡片） rotateOut", value: "rotateOut" }
-            - { label: "移出（会隐藏卡片） rotateOutUpLeft", value: "rotateOutUpLeft" }
-            - { label: "移出（会隐藏卡片） rotateOutUpRight", value: "rotateOutUpRight" }
-            - { label: "移出（会隐藏卡片） rotateOutDownLeft", value: "rotateOutDownLeft" }
-            - { label: "移出（会隐藏卡片） rotateOutDownRight", value: "rotateOutDownRight" }
-            - { label: "移出（会隐藏卡片） rollOut", value: "rollOut" }
-            - { label: "移出（会隐藏卡片） lightSpeedOut", value: "lightSpeedOut" }
-            - { label: "移出（会隐藏卡片） hinge", value: "hinge" }
 
     - group: loading
       label: 加载

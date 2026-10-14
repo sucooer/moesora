@@ -553,6 +553,10 @@ do ->
     cfg = window.MoesoraConfig or {}
     name = cfg.listAnimate or 'off'
     return if !name or name == 'off'
+    # 退场类动画（fadeOut* / zoomOut* / bounceOut* / slideOut* / flipOut* / rotateOut* /
+    # rollOut / lightSpeedOut / flip / hinge）播完会把卡片留在隐藏状态，设置里已不再提供。
+    # 这里再兜一层：旧配置里若残留了这类值，直接当作不播放，避免升级后卡片看不见。
+    return if /Out/.test(name) or name == 'flip' or name == 'hinge'
     return if !window.IntersectionObserver
     # 系统开启「减弱动态效果」时不播放
     if window.matchMedia and window.matchMedia('(prefers-reduced-motion: reduce)').matches
