@@ -86,9 +86,9 @@
 
 /* ---------- 版本弹窗 ---------- */
 .moe-prj-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;
-  opacity:0;transition:opacity .26s ease}
+  opacity:0;pointer-events:none;transition:opacity .26s ease}
 .moe-prj-modal[hidden]{display:none}
-.moe-prj-modal.is-open{opacity:1}
+.moe-prj-modal.is-open{opacity:1;pointer-events:auto}
 .moe-prj-mask{position:absolute;inset:0;background:rgba(20,16,26,.5);backdrop-filter:blur(3px)}
 .moe-prj-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:720px;max-height:min(84vh,760px);
   background:var(--moe-card);border:1px solid var(--moe-border);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.32);
