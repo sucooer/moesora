@@ -1,4 +1,4 @@
-name: CD
+name: Release
 
 on:
   release:
@@ -6,11 +6,39 @@ on:
       - published
 
 jobs:
-  cd:
-    uses: halo-sigs/reusable-workflows/.github/workflows/theme-cd.yaml@v4
-    secrets:
-      halo-pat: ${{ secrets.HALO_PAT }}
+  release:
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    with:
-      app-id: app-efrhwnel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build theme package
+        run: |
+          rm -rf dist
+          pnpm build
+
+      - name: Upload zip to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          zip_file="$(ls dist/*.zip | head -n 1)"
+          echo "built: $zip_file"
+          cp "$zip_file" moesora.zip
+          gh release upload "$TAG" "$zip_file" moesora.zip --clobber

@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://images.weserv.nl/?url=raw.githubusercontent.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/master/templates/assets/dist/logo.svg&w=160&h=160&fit=cover&mask=circle" alt="moesora" width="160">
+<img src="https://images.weserv.nl/?url=raw.githubusercontent.com/sucooer/moesora/master/templates/assets/dist/logo.svg&w=160&h=160&fit=cover&mask=circle" alt="moesora" width="160">
 </p>
 
 <h1 align="center">Moesora</h1>
@@ -7,11 +7,11 @@
 <p align="center">As lovely as sora！一款二次元少女风格的 Halo 2.x 博客主题～</p>
 
 <p align="center">
-<a href="https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/releases"><img alt="releases" src="https://img.shields.io/github/release/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora.svg?style=flat-square"/></a>
+<a href="https://github.com/sucooer/moesora/releases"><img alt="releases" src="https://img.shields.io/github/release/sucooer/moesora.svg?style=flat-square"/></a>
 <a href="https://github.com/halo-dev/halo"><img alt="halo" src="https://img.shields.io/badge/halo-2.14.0%2B-brightgreen?style=flat-square"/></a>
-<a href="https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/blob/master/LICENSE"><img alt="license" src="https://img.shields.io/github/license/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora?style=flat-square"/></a>
-<a href="https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/total.svg?style=flat-square"/></a>
-<a href="https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/commits"><img alt="commits" src="https://img.shields.io/github/last-commit/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora.svg?style=flat-square"/></a>
+<a href="https://github.com/sucooer/moesora/blob/master/LICENSE"><img alt="license" src="https://img.shields.io/github/license/sucooer/moesora?style=flat-square"/></a>
+<a href="https://github.com/sucooer/moesora/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/sucooer/moesora/total.svg?style=flat-square"/></a>
+<a href="https://github.com/sucooer/moesora/commits"><img alt="commits" src="https://img.shields.io/github/last-commit/sucooer/moesora.svg?style=flat-square"/></a>
 </p>
 
 本仓库为 `Halo 2.x` 主题仓库。设计参考二次元博客审美，主色为樱花粉 `#f9a8d4`，可在后台自由更换。
@@ -26,7 +26,7 @@ DEMO：[https://www.moesora.cn/](https://www.moesora.cn/)
 
 Moesora 是一款面向二次元 / ACG 爱好者的 Halo 2.x 博客主题，强调轻量、自包含与可定制：交互脚本以 CoffeeScript 编写、样式以 PostCSS 编写，经 Vite 构建为单一 `moesora.js` 与 `moesora.css`，评论等第三方客户端已内置打包，尽量不依赖外部 CDN。
 
-如有问题或建议，欢迎提交 [Issue](https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/issues)；如果愿意参与改进，也欢迎提交 PR。
+如有问题或建议，欢迎提交 [Issue](https://github.com/sucooer/moesora/issues)；如果愿意参与改进，也欢迎提交 PR。
 
 ## 三、功能特性
 
@@ -59,6 +59,7 @@ Moesora 是一款面向二次元 / ACG 爱好者的 Halo 2.x 博客主题，强�
 - [x] 正文视频 / 音频播放器增强（支持 mp4 / m3u8）
 - [x] KaTeX 数学公式
 - [x] 可选 PWA（Service Worker 离线缓存）
+- [x] GitHub 版本检测：页脚自动检测 GitHub Releases 最新版本并提示下载（可在后台开关；结果缓存 12 小时、失败静默）
 - [x] 打印样式优化
 - [x] 站外链接跳转确认页
 - [x] 客户端随机生成的几何头像（默认评论头像，纯本地、无第三方请求）
@@ -101,15 +102,17 @@ Moesora 是一款面向二次元 / ACG 爱好者的 Halo 2.x 博客主题，强�
 
 | 主题版本 | 适配 Halo 版本 | 测试用 Halo 版本 |
 | --- | --- | --- |
+| 1.5.x | 2.14.0+ | 2.x |
 | 1.1.x | 2.14.0+ | 2.x |
 | 1.0.x | 2.14.0+ | 2.x |
 
 ## 七、安装 & 更新
 
-1. 进入主题 [Release](https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/releases) 界面，下载主题压缩包 `moesora.zip`；
-2. 进入博客后台 `主题 -> 主题管理 -> 安装主题`，选择下载的 `moesora.zip` 上传；
-3. 等待安装完成后启用主题；
-4. 更新时同样前往 Release 下载新版 `moesora.zip`，通过 `主题 -> 主题管理 -> Moesora -> 升级` 上传安装包即可。
+1. 进入博客后台 `主题 -> 主题管理 -> 安装主题`，切换到「远程下载」选项卡，填入地址 `https://github.com/sucooer/moesora/releases/latest/download/moesora.zip` 并点击下载；
+   （也可以前往主题 [Release](https://github.com/sucooer/moesora/releases) 界面下载 `moesora.zip`，在「安装主题」中本地上传）
+2. 等待安装完成后启用主题；
+3. 更新：同样在「安装主题 -> 远程下载」填入上述地址即可获取最新版；或前往 Release 下载新版 `moesora.zip`，通过 `主题 -> 主题管理 -> Moesora -> 更多操作 -> 更新` 上传安装包；
+4. 页脚会自动检测 GitHub 最新版本并提示下载，可在 `后台 -> 外观 -> 主题 -> 设置 -> 基础 -> GitHub 版本检测` 关闭。
 
 ## 八、参与主题开发
 
@@ -147,6 +150,6 @@ Moesora 是一款面向二次元 / ACG 爱好者的 Halo 2.x 博客主题，强�
 | :---: | :---: |
 | <img src="https://www.moesora.cn/upload/wechat.png" width="200" alt="微信赞赏码"> | <img src="https://www.moesora.cn/upload/alipay.png" width="200" alt="支付宝收款码"> |
 
-> 也欢迎通过 Star ⭐ 与 [提交 Issue / PR](https://github.com/7l4i8y1a4n3g8-7l4i8y1a4n3g8-1438-9748/moesora/issues) 来支持本项目。
+> 也欢迎通过 Star ⭐ 与 [提交 Issue / PR](https://github.com/sucooer/moesora/issues) 来支持本项目。
 
 <p align="center"><sub>少女祈祷中...</sub></p>

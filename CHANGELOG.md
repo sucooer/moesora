@@ -2,6 +2,23 @@
 
 本主题的所有版本更新记录。版本号遵循 `主版本.次版本.修订号`。
 
+## 1.5.2
+
+二次元少女风格的 Halo 2.x 博客主题。本次新增 GitHub 版本检测，并把发布与更新渠道切换到 GitHub Releases。
+
+### ✨ 新增
+
+- 新增 **GitHub 版本检测**：页脚自动检查 GitHub Releases 最新版本，发现新版本时显示「发现新版本 vX.Y.Z → 去下载」提示（可点 × 关闭）。结果本地缓存 12 小时，请求失败静默、不影响页面；可在 `后台 -> 外观 -> 主题 -> 设置 -> 基础 -> GitHub 版本检测` 开关（关闭后不发起任何请求）。
+
+### 🔧 优化
+
+- 主题不再依赖 Halo 应用市场上架：发布 Release 时由 GitHub Actions 自动构建主题包，把 `moesora-<版本>.zip` 与固定名 `moesora.zip` 上传到 Release 附件；后台「主题管理 → 安装主题 → 远程下载」填入 `https://github.com/sucooer/moesora/releases/latest/download/moesora.zip` 即可安装或更新。
+- 主题仓库链接（网站 / 源码仓库 / 问题反馈 / 许可证、`package.json`、README 徽章与链接）统一更新为 `sucooer/moesora`。
+
+---
+
+完整说明见仓库 README。
+
 ## 1.5.1
 
 二次元少女风格的 Halo 2.x 博客主题。本次为项目展示页的一处修复。

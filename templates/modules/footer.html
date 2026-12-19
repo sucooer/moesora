@@ -26,6 +26,9 @@
       </a>
     </p>
 
+    <div id="moe-update-tip" class="moe-update-tip" hidden
+         th:if="${theme.config.basic?.update_check ?: true}"></div>
+
     <p class="moe-footer-powered"
        th:with="pName=${!#strings.isEmpty(theme.config.footer?.powered_name) ? theme.config.footer.powered_name : 'Halo'},
                 pUrl=${!#strings.isEmpty(theme.config.footer?.powered_url) ? theme.config.footer.powered_url : 'https://halo.run'},

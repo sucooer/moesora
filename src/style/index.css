@@ -478,6 +478,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--moe-theme) transparent}
 
 /* 页脚备案/建站时间 */
 .moe-footer-since,.moe-footer-beian{font-size:13px;color:var(--moe-muted);margin:4px 0}
+/* 页脚 GitHub 版本更新提示（[hidden] 必须压过 display:flex，否则空容器会占位） */
+.moe-update-tip{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 0;font-size:13px;color:var(--moe-muted)}
+.moe-update-tip[hidden]{display:none}
+.moe-update-tip a{display:inline-flex;align-items:center;gap:4px;color:var(--moe-theme);font-weight:700}
+.moe-update-tip a:hover{text-decoration:none;filter:brightness(.92)}
+.moe-update-tip-close{border:none;background:none;color:var(--moe-muted);cursor:pointer;font-size:15px;line-height:1;padding:2px 5px;border-radius:6px}
+.moe-update-tip-close:hover{color:var(--moe-text);background:var(--moe-bg-2)}
 .moe-footer-beian{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;align-items:center}
 .moe-footer-beian a{color:var(--moe-muted)}
 .moe-footer-beian a:hover{color:var(--moe-theme);text-decoration:none}

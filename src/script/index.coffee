@@ -1066,6 +1066,134 @@ window.MoesoraInitPage = ->
     window.MoesoraListAnimate()
   return
 
+# ---- GitHub 版本检测（页脚提示；结果缓存 12 小时，失败静默，不阻塞页面）----
+window.MoesoraUpdateCheck = ->
+  cfg = window.MoesoraConfig or {}
+  if cfg.updateCheck == false
+    return
+  tip = document.getElementById('moe-update-tip')
+  if !tip
+    return
+
+  parseVer = (s) ->
+    m = String(s or '').trim().match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?/)
+    if !m
+      return null
+    [parseInt(m[1], 10), parseInt(m[2] or '0', 10), parseInt(m[3] or '0', 10)]
+
+  cur = parseVer(cfg.version or '')
+  if !cur
+    return
+
+  # 从 theme.yaml 的 spec.repo 解析 owner/repo（兼容 git+ 前缀、.git 后缀、末尾斜杠）
+  clean = String(cfg.repo or 'https://github.com/sucooer/moesora').replace(/^git\+/, '').replace(/\/+$/, '').replace(/\.git$/, '')
+  parts = clean.split('/')
+  if parts.length < 2
+    return
+  slug = parts[parts.length - 2] + '/' + parts[parts.length - 1]
+
+  KEY = 'moesora-update-check'
+  DISMISS = 'moesora-update-dismiss'
+  TTL = 12 * 60 * 60 * 1000
+
+  isNewer = (remote, local) ->
+    for i in [0..2]
+      return true if remote[i] > local[i]
+      return false if remote[i] < local[i]
+    false
+
+  readCache = ->
+    try
+      raw = localStorage.getItem(KEY)
+      if !raw
+        return null
+      obj = JSON.parse(raw)
+      if obj and typeof obj.tag == 'string' and typeof obj.t == 'number'
+        return obj
+    catch e
+      null
+    null
+
+  writeCache = (tag) ->
+    try
+      localStorage.setItem KEY, JSON.stringify(t: Date.now(), tag: tag)
+    catch e
+      null
+    return
+
+  show = (tag) ->
+    remote = parseVer(tag)
+    if !remote or !isNewer(remote, cur)
+      return
+    try
+      if localStorage.getItem(DISMISS) == tag
+        return
+    catch e
+      null
+    url = 'https://github.com/' + slug + '/releases/latest'
+    tip.textContent = ''
+    label = document.createElement('span')
+    label.textContent = '发现新版本 ' + tag
+    link = document.createElement('a')
+    link.href = url
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.textContent = '去下载 →'
+    btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'moe-update-tip-close'
+    btn.setAttribute 'aria-label', '关闭更新提示'
+    btn.textContent = '×'
+    btn.addEventListener 'click', ->
+      tip.hidden = true
+      try
+        localStorage.setItem DISMISS, tag
+      catch e
+        null
+      return
+    tip.appendChild(label)
+    tip.appendChild(link)
+    tip.appendChild(btn)
+    tip.hidden = false
+    return
+
+  cached = readCache()
+  if cached and Date.now() - cached.t < TTL
+    show(cached.tag)
+    return
+  if typeof fetch != 'function'
+    return
+
+  ctrl = if typeof AbortController != 'undefined' then new AbortController() else null
+  timer = null
+  if ctrl
+    timer = setTimeout((-> ctrl.abort()), 6000)
+  opts = headers: { Accept: 'application/vnd.github+json' }
+  opts.signal = ctrl.signal if ctrl
+
+  onOk = (res) ->
+    if !res.ok
+      throw new Error('http ' + res.status)
+    res.json()
+
+  onData = (data) ->
+    if timer
+      clearTimeout(timer)
+    tag = data and data.tag_name
+    if typeof tag != 'string' or !tag
+      return
+    writeCache(tag)
+    show(tag)
+    return
+
+  onFail = ->
+    if timer
+      clearTimeout(timer)
+    return
+
+  fetch('https://api.github.com/repos/' + slug + '/releases/latest', opts).then(onOk).then(onData).catch(onFail)
+  return
+
 # 首次加载执行一次
 do ->
 
@@ -1078,6 +1206,8 @@ do ->
 
   ready ->
     window.MoesoraInitPage()
+    if typeof window.MoesoraUpdateCheck == 'function'
+      window.MoesoraUpdateCheck()
     return
   return
 # ---- 第③步：二次元特效（原创实现） ----

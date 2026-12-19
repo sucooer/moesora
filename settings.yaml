@@ -213,6 +213,15 @@ spec:
             - { label: "原位强调 heartBeat", value: "heartBeat" }
             - { label: "原位强调 headShake", value: "headShake" }
 
+        - $formkit: select
+          name: update_check
+          label: GitHub 版本检测
+          value: true
+          help: "页脚检测 GitHub Releases 最新版本：发现新版本时显示下载提示（结果缓存 12 小时，检测失败静默，不影响页面）；关闭后不发起任何请求"
+          options:
+            - { label: "开启", value: true }
+            - { label: "关闭", value: false }
+
     - group: loading
       label: 加载
       formSchema:
